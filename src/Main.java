@@ -7,15 +7,20 @@ public class Main {
         System.out.println("Hola cual es tu nombre?");
         var name = sc.next();
 
-        Cuenta c1 = new Cuenta(name);
+        System.out.println("Crea tu NIP:");
+        int nip = sc.nextInt();
+
+        Cuenta c1 = new Cuenta(name,nip);
         int opcion = 0;
 
         do {
-            System.out.printf("Hola %s que quieres hacer ?? \n",c1.getNombre());
-            System.out.println("1. Consultar tu dinero");
+            System.out.printf("\nHola %s que quieres hacer?\n", c1.getNombre());
+            System.out.println("1. Consultar saldo");
             System.out.println("2. Depositar");
             System.out.println("3. Retirar");
-            System.out.println("4. Salir");
+            System.out.println("4. Pagar servicio");
+            System.out.println("5. Ver movimientos");
+            System.out.println("6. Salir");
             opcion = sc.nextInt();
 
             switch (opcion){
@@ -28,18 +33,33 @@ public class Main {
                     }
                 }
                 case 3 -> {
-                    System.out.println("Cuanto quieres retirar ?");
+                    System.out.println("Cuanto quieres retirar?");
                     double value = sc.nextDouble();
-                    if (c1.withdraw(value)) {
+
+                    System.out.println("Ingresa tu NIP:");
+                    int intento = sc.nextInt();
+
+                    if (c1.withdraw(value, intento))
                         System.out.printf("Retirando %.2f $...\n", value);
-                    }
                 }
                 case 4 -> {
-                    System.out.println("Hasta luego. " + c1.getNombre());
+                    System.out.println("Que servicio quieres pagar?");
+                    String servicio = sc.next();
+
+                    System.out.println("Monto:");
+                    double monto = sc.nextDouble();
+
+                    System.out.println("Ingresa tu NIP:");
+                    int intento = sc.nextInt();
+
+                    c1.pagarServicio(servicio, monto, intento);
                 }
+                case 5 -> c1.mostrarMovimientos();
+                case 6 -> System.out.println("Hasta luego " + c1.getNombre());
             }
+
         }
-        while(opcion != 4);
+        while(opcion != 6);
         sc.close();
     }
 }

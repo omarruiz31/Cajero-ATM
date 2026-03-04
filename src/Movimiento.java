@@ -10,6 +10,7 @@ public class Movimiento {
     private final Tipo tipo;
     private final double monto;
     private final LocalDateTime fecha;
+    private  String servicio;
 
     public Movimiento(Tipo tipo, double monto) {
         this.id = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
@@ -18,11 +19,20 @@ public class Movimiento {
         this.fecha = LocalDateTime.now();
     }
 
+    public Movimiento(Tipo tipo, double monto, String servicio){
+        this.id = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        this.tipo = tipo;
+        this.monto = monto;
+        this.fecha = LocalDateTime.now();
+        this.servicio = servicio;
+    }
+
     @Override
     public String toString() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-        return String.format("[%s] %s | %s | $%.2f",
-                id, fecha.format(fmt), tipo, monto);
+        String servicioStr = (servicio != null) ? " | " + servicio : "";
+        return String.format("[%s] %s | %-8s | $%.2f%s",
+                id, fecha.format(fmt), tipo, monto, servicioStr);
     }
 
     public String getId(){

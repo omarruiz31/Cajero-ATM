@@ -14,7 +14,7 @@ public class Cuenta {
         movimientos.add(new Movimiento(Movimiento.Tipo.CREACION, 0));
     }
 
-    private boolean validarNip(int intento) {
+    public boolean validarNip(int intento) {
         if (intento != nip) {
             System.err.println("NIP incorrecto, intenta de nuevo.");
             return false;
@@ -44,8 +44,10 @@ public class Cuenta {
         }
         this.balance -= amount;
         movimientos.add(new Movimiento(Movimiento.Tipo.RETIRO, amount));
-        desglosarBilletes(amount);
+        System.out.println("Retirando " + amount);
         return true;
+
+
     }
 
     public boolean pagarServicio(String servicio, double monto, int intentoNip) {
@@ -55,22 +57,12 @@ public class Cuenta {
             return false;
         }
         balance -= monto;
-        movimientos.add(new Movimiento(Movimiento.Tipo.PAGO, monto));
+        movimientos.add(new Movimiento(Movimiento.Tipo.PAGO, monto,servicio));
         System.out.println("Pago realizado correctamente");
         return true;
     }
 
-    private void desglosarBilletes(double monto) {
-        int[] billetes = {1000, 500, 200, 100};
-        System.out.println("Se entrega:");
-        for (int b : billetes) {
-            int cant = (int) monto / b;
-            if (cant > 0) {
-                System.out.println(b + " x " + cant);
-                monto %= b;
-            }
-        }
-    }
+
 
     public void mostrarMovimientos() {
         System.out.println("---- Historial ----");

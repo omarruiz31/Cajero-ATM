@@ -57,7 +57,6 @@ public class Cuenta {
             return false;
         }
         balance -= monto;
-        movimientos.add(new Movimiento(Movimiento.Tipo.PAGO, monto,servicio));
         System.out.println("Pago realizado correctamente");
         return true;
     }
